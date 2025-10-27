@@ -387,6 +387,7 @@ class MockAnything:
         return self._create_mock_method("__str__")()
 
     def __call__(self, *args, **kwargs):
+        """TODO: Implement this function"""
         return self._create_mock_method("__call__")(*args, **kwargs)
 
     def __getitem__(self, i):
