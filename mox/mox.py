@@ -515,7 +515,7 @@ class MockAnything:
     _Reset = _reset
 
 
-class MockObject(MockAnything, object):
+class MockObject(object):
     """A mock object that simulates the public/protected interface of a class."""
 
     def __init__(self, class_to_mock, attrs=None, _mox_id=None):
