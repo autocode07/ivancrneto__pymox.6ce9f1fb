@@ -768,7 +768,6 @@ class MockObject(MockAnything, object):
           __contains__.
 
         """
-        contains = getattr(self._class_to_mock, "__contains__", None)
 
         if contains is None:
             raise TypeError("unsubscriptable object")
