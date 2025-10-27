@@ -108,25 +108,18 @@ def resolve_object(func):
 
     @wraps(func)
     def wrapper(self, *args, **kwargs):
-        obj, attr_name = None, None
-
-        if len(args) >= 1:
-            obj = args[0]
-
-        if len(args) >= 2:
-            attr_name = args[1]
-
-        if "obj" in kwargs:
-            obj = kwargs.pop("obj")
-        if "attr_name" in kwargs:
-            attr_name = kwargs.pop("attr_name")
-
-        if isinstance(obj, str):
-            path = f"{obj.attr_name}" if attr_name else obj
-            obj, attr_name = import_object(path)
-            obj = obj()
-
-        result = func(self, obj, attr_name, *args[2:], **kwargs)
-        return result
+        """TODO: Implement this function"""
+        if args and isinstance(args[0], str):
+            # First argument is a string path that needs to be resolved
+            path = args[0]
+            resolver, attribute = import_object(path)
+            obj = resolver()
+            resolved_obj = getattr(obj, attribute)
+            # Replace the first argument with the resolved object
+            new_args = (resolved_obj,) + args[1:]
+            return func(self, *new_args, **kwargs)
+        else:
+            # No resolution needed, call function normally
+            return func(self, *args, **kwargs)
 
     return wrapper
