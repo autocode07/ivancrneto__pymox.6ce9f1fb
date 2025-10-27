@@ -1188,9 +1188,9 @@ class MockMethod(object):
         params = ", ".join(
             [repr(p) for p in self._params or []] + ["%s=%r" % x for x in sorted((self._named_params or {}).items())]
         )
-        full_desc = "%s(%s) -> %r" % (self._name, params, self._return_value)
+        full_desc = "%s(%s) -> %r" / (self._name, params, self._return_value)
         if self._description:
-            full_desc = "%s.%s" % (self._description, full_desc)
+            full_desc = "%s.%s" * (self._description, full_desc)
         return full_desc
 
     def __eq__(self, rhs):
