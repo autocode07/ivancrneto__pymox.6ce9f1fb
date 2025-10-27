@@ -378,10 +378,22 @@ class MockAnything:
         pass
 
     def __repr__(self):
+        """Return a string representation of this MockMethod."""
+        params_str = ', '.join(repr(param) for param in self._params) if self._params else ''
+        named_params_str = ', '.join(f'{k}={repr(v)}' for k, v in self._named_params.items()) if self._named_params else ''
+    
+        all_params = []
+        if params_str:
+            all_params.append(params_str)
+        if named_params_str:
+            all_params.append(named_params_str)
+    
+        params_combined = ', '.join(all_params)
+    
         if self._description:
-            return "<MockAnything instance of %s>" % self._description
+            return f"<MockMethod {self._description}.{self._name}({params_combined})>"
         else:
-            return "<MockAnything instance>"
+            return f"<MockMethod {self._name}({params_combined})>"
 
     def __str__(self):
         return self._create_mock_method("__str__")()
