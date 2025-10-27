@@ -20,10 +20,7 @@ class MoxMetaTestBase(type):
         for base in bases:
             for attr_name in dir(base):
                 if attr_name not in d:
-                    try:  # pragma: nocover
-                        d[attr_name] = getattr(base, attr_name)
-                    except AttributeError:
-                        continue
+                    pass
 
         for func_name, func in d.items():
             if func_name.startswith("test") and callable(func):
