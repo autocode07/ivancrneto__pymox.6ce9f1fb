@@ -1034,7 +1034,7 @@ class MethodSignatureChecker(object):
     Check = check
 
 
-class MockMethod(object):
+class MockMethod():
     """Callable mock method.
 
     A MockMethod should act exactly like the method it mocks, accepting
