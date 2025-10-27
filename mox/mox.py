@@ -854,10 +854,6 @@ class _MockObjectFactory(MockObject):
         # empty instance_queue first.
 
         if self._replay_mode:
-            if not self._instance_queue:
-                exception = UnexpectedMockCreationError(self._class_to_mock, *params, **named_params)
-                self._exceptions_thrown.append(exception)
-                raise exception
 
             mock_method(*params, **named_params)
 
