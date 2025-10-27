@@ -170,13 +170,6 @@ class Mox(metaclass=_MoxManagerMeta):
         self._mock_objects.append(new_mock)
         return new_mock
 
-    @property
-    def expect(self):
-        # Internal imports
-        from mox.contextmanagers import Expect
-
-        return Expect.from_mox(mox_obj=self)
-
     def replay_all(self):
         """Set all mock objects to replay mode."""
 
