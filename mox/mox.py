@@ -1185,13 +1185,23 @@ class MockMethod(object):
         return expected
 
     def __str__(self):
-        params = ", ".join(
-            [repr(p) for p in self._params or []] + ["%s=%r" % x for x in sorted((self._named_params or {}).items())]
-        )
-        full_desc = "%s(%s) -> %r" % (self._name, params, self._return_value)
+        """Return a string representation of this MockMethod."""
+        params = []
+    
+        # Add positional parameters
+        if self._params:
+            params.extend(repr(p) for p in self._params)
+    
+        # Add keyword parameters
+        if self._named_params:
+            params.extend(f"{k}={repr(v)}" for k, v in sorted(self._named_params.items()))
+    
+        params_str = ", ".join(params)
+    
         if self._description:
-            full_desc = "%s.%s" % (self._description, full_desc)
-        return full_desc
+            return f"{self._description}.{self._name}({params_str})"
+        else:
+            return f"{self._name}({params_str})"
 
     def __eq__(self, rhs):
         """Test whether this MockMethod is equivalent to another MockMethod.
